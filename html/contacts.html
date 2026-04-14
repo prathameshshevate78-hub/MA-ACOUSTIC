@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | MA ACOUSTIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #050505;
+            --card-bg: #111111;
+            --text-gray: #999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- CONTACT HERO --- */
+        .contact-hero {
+            padding: 100px 8% 50px;
+            text-align: center;
+            background: linear-gradient(to bottom, #151515, var(--dark-bg));
+        }
+
+        .contact-hero h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(24px, 5vw, 42px);
+            letter-spacing: 10px;
+            margin-bottom: 15px;
+        }
+
+        .contact-hero p {
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* --- CONTACT GRID --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px; /* For thin divider lines */
+            background: #222; /* Divider color */
+            margin: 50px 8%;
+            border: 1px solid #222;
+        }
+
+        .contact-card {
+            background: var(--dark-bg);
+            padding: 50px 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            background: #0a0a0a;
+        }
+
+        .contact-card h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 16px;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .contact-card p, .contact-card a {
+            color: var(--text-gray);
+            font-size: 15px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a:hover { color: #fff; }
+
+        /* --- MAP SECTION --- */
+        .map-section {
+            margin: 0 8% 80px;
+            filter: grayscale(1) invert(0.9); /* Styled to match dark theme */
+            transition: 0.5s;
+            border: 1px solid #333;
+        }
+
+        .map-section:hover {
+            filter: grayscale(0) invert(0);
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 450px;
+            display: block;
+        }
+
+        /* --- CALL TO ACTION --- */
+        .cta-box {
+            background: var(--primary-red);
+            margin: 0 8% 80px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cta-text h3 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 20px;
+        }
+
+        .whatsapp-btn {
+            background: #fff;
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* --- SCROLL BUTTON --- */
+        #scrollBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            z-index: 1001;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .cta-box { text-align: center; justify-content: center; }
+            .contact-grid { margin: 30px 5%; }
+            .map-section { margin: 0 5% 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MA  <span>ACOUSTIC</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="tweeters.html">Tweeters</a>
+        <a href="horns.html">Horns</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifiers</a>
+        <a href="cartpage.html">Cart</a>
+        <a class="active" href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="contact-hero">
+    <h1>GET IN TOUCH</h1>
+    <p>Professional Audio Support for India</p>
+</section>
+
+
+
+<section class="contact-grid">
+    <div class="contact-card">
+        <h2>HEAD OFFICE</h2>
+        <p>MA ACOUSTIC CORPORATION LLP<br>
+        Survey No. 65/1/2B, MA Warehouse,<br>
+        Near Bus Stand, Satara,<br>
+        Maharashtra - 415002</p>
+    </div>
+
+    <div class="contact-card">
+        <h2>EMAIL US</h2>
+        <p>Technical support and sales inquiries:</p>
+        <a href="maacoustic5002@gmail.com">maacoustic5002@gmail.com</a>
+        <a href="maacoustic5002@gmail.com">maacoustic5002@gmail.com</a>
+    </div>
+
+    <div class="contact-card">
+        <h2>CALL US</h2>
+        <p>Main Line: +91 8459260651</p>
+        <p>Sales: +91 9960655598</p>
+        <p>WhatsApp: +91 8767234048</p>
+    </div>
+</section>
+
+<section class="map-section">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15206.8845136893!2d73.993427!3d17.676609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc230303e404b0b%3A0xc49f4f464d78775!2sSatara%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</section>
+
+<section class="cta-box">
+    <div class="cta-text">
+        <h3>READY TO UPGRADE YOUR SOUND?</h3>
+        <p style="color: #fff; opacity: 0.8; font-size: 14px;">Contact us today to get our latest product e-brochure.</p>
+    </div>
+    <a href="https://wa.me/918767234048" class="whatsapp-btn">Chat on WhatsApp</a>
+</section>
+
+<button id="scrollBtn" title="Go to top">↑</button>
+
+<script>
+    // Scroll Button Logic
+    let mybutton = document.getElementById("scrollBtn");
+    window.onscroll = function() {
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            mybutton.style.display = "block";
+        } else {
+            mybutton.style.display = "none";
+        }
+    };
+    mybutton.onclick = function() {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+</script>
+
+</body>
+</html>

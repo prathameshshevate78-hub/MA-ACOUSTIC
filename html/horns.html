@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluminium Horns | MA ACOUSTIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #0a0a0a;
+            --card-bg: #151515;
+            --metal-gray: #e0e0e0;
+            --text-gray: #999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 80px 5% 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a1a1a, var(--dark-bg));
+        }
+
+        .page-header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(20px, 4vw, 36px);
+            letter-spacing: 6px;
+            color: #fff;
+        }
+
+        /* --- DESCRIPTION SECTION --- */
+        .horns-intro {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 5%;
+            text-align: center;
+        }
+
+        .horns-intro h2 {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--primary-red);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .horns-intro p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .horns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 0 8% 60px;
+        }
+
+        .horn-card {
+            background: var(--card-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .horn-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .horn-image {
+            background: #000;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 280px;
+        }
+
+        .horn-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.5s;
+            filter: drop-shadow(0 5px 15px rgba(255,255,255,0.1));
+        }
+
+        .horn-card:hover .horn-image img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .horn-info {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .horn-info h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--metal-gray);
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 13px;
+        }
+
+        .spec-label { color: var(--text-gray); font-weight: 500; }
+        .spec-value { color: #fff; font-weight: 600; }
+
+        .material-badge {
+            display: inline-block;
+            background: #333;
+            color: var(--primary-red);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* --- BUTTONS & FOOTER --- */
+        .footer-action {
+            padding: 0 25px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .buy-btn, .cart-btn {
+            padding: 12px 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .buy-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+        }
+
+        .buy-btn:hover {
+            background: #b30000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        
+        
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .horns-grid { grid-template-columns: 1fr; padding: 0 5% 50px; }
+            .page-header { padding: 60px 5% 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MA  <span>ACOUSTIC</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="tweeters.html">Tweeters</a>
+        <a class="active" href="horns.html">Horns</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifiers</a>
+        <a href="cartpage.html">Cart</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>PRO CABINET HORNS</h1>
+</section>
+
+<section class="horns-intro">
+    <h2>ALUMINIUM SERIES</h2>
+    <p>Our newly designed thick Aluminium Body Horns offer the best heat dissipation for compression drivers. The range includes constant directivity models known for consistency in angular coverage.</p>
+    <p>When assembled, the entire body acts as a massive heat sink, ensuring your voice coils stay cool even during high-power outdoor events.</p>
+</section>
+<!-- ================= PRODUCT 1 ================= -->
+<section class="horns-grid">
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh68.jpg" alt="DH 68"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 68</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH-68</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <div class="button-group">
+                
+            <button class="buy-btn" onclick="addToCart('DH-68',3200)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 2 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh 6512s.jpg" alt="DH 6512B/S"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 6512B / S</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH-6512B/S</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw/Bolt</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 3,800</div>
+            <div class="button-group">
+                
+            <button class="buy-btn" onclick="addToCart('DH-6512B',3800)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 3 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh94.jpg" alt="DH 90-AL"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 90-AL</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH-90-AL</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Bolt On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">2” (50 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 4,000</div>
+            <div class="button-group">
+                
+            <button class="buy-btn" onclick="addToCart('DH-90-AL',4000)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 4 ================= -->
+<section class="horns-grid">
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh90.jpg" alt="DH 6512b/s"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 90</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH-90</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 2,800</div>
+            <div class="button-group">
+                
+            <button class="buy-btn" onclick="addToCart('DH-90',2800)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 5 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh 1281b.jpg" alt="DH 1281b/S"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 1281b/S</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH 1281b/S</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw/Bolt</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <div class="button-group">
+                
+            <button class="buy-btn" onclick="addToCart('DH 1281b',3200)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 6 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh18Db.jpg" alt="DH 128Db/DS"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 128Db/DS</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH 128Db/DS</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Bolt On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">2” (50 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 3,500</div>
+            <div class="button-group">
+            <button class="buy-btn" onclick="addToCart('DH 128Db',3500)"> ADD TO CART</button>  
+                
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 7 ================= -->
+<section class="horns-grid">
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh94.jpg" alt="DH 50"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 50</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH 50</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 3,500</div>
+            <div class="button-group">  
+            <button class="buy-btn" onclick="addToCart('DH 50',3500)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 8 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh60.jpg" alt="DH 60"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 60</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH 60</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Screw/Bolt</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">1” (25 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 4,200</div>
+            <div class="button-group">
+            <button class="buy-btn" onclick="addToCart('DH 60',4200)"> ADD TO CART</button>  
+                
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 9 ================= -->
+    <div class="horn-card">
+        <div class="horn-image"><img src="../horns/Dh94.jpg" alt="DH 2e"></div>
+        <div class="horn-info">
+            <span class="material-badge">Premium Aluminium</span>
+            <h2>DH 2e</h2>
+            <div class="spec-item"><span class="spec-label">Model:</span> <span class="spec-value">DH 2e</span></div>
+            <div class="spec-item"><span class="spec-label">Fitting:</span> <span class="spec-value">Bolt On</span></div>
+            <div class="spec-item"><span class="spec-label">Throat:</span> <span class="spec-value">2” (50 mm)</span></div>
+        </div>
+        <div class="footer-action">
+            <div class="price">₹ 5,000</div>
+            <div class="button-group">
+                
+                <button class="buy-btn" onclick="addToCart('DH 2e',5000)"> ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "cartpage.html";
+}
+</script>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price,
+        quantity: 1
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+</script>
+<script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    let found = cart.find(item => item.name === name);
+
+    if(found){
+        found.qty += 1;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+
+    alert("Added to Cart");
+}
+</script>
+</body>
+</html>

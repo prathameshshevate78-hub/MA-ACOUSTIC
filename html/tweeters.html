@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA ACOUSTIC – Premium Tweeters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #080808;
+            --glass-bg: rgba(20, 20, 20, 0.8);
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 100px 5% 50px;
+            text-align: center;
+            background: linear-gradient(to bottom, #111, var(--dark-bg));
+        }
+
+        .page-header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(24px, 5vw, 42px);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--text-white);
+        }
+
+        /* --- PRODUCT ROW --- */
+        .product-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 80px 8%;
+            gap: 60px;
+            border-bottom: 1px solid #151515;
+        }
+
+        .product-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Left Side: Images & Graphs */
+        .product-left {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .product-img {
+            width: 100%;
+            max-width: 350px;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.2));
+            transition: transform 0.4s ease;
+        }
+
+        .graph-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 8px;
+            opacity: 0.6;
+            filter: grayscale(100%) invert(1);
+            transition: 0.4s;
+            border: 1px solid #333;
+        }
+
+        .product-left:hover .product-img { transform: scale(1.05); }
+        .product-left:hover .graph-img { opacity: 1; filter: grayscale(0%) invert(0); }
+
+        /* Right Side: Info */
+        .product-right {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .product-right h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 36px;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+
+        .product-right h2 {
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+            border-left: 3px solid var(--primary-red);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* Specs Table */
+        .specs {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .specs td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #222;
+            font-size: 13px;
+        }
+
+        .specs td:first-child { color: var(--text-gray); font-weight: 600; }
+        .specs td:last-child { text-align: right; color: var(--primary-red); font-weight: bold; }
+
+        /* Price and Action */
+        .action-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price { font-size: 28px; font-weight: 700; color: #fff; }
+
+        .buy-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            background: #cc0000;
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .product-row, .product-row.reverse {
+                flex-direction: column;
+                padding: 60px 5%;
+                text-align: center;
+            }
+            .action-area { flex-direction: column; gap: 20px; }
+            .specs td { text-align: left; }
+            .specs td:last-child { text-align: right; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 5px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MA  <span>ACOUSTIC</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="speakers.html">Speakers</a>
+        <a class="active" href="tweeters.html">Tweeters</a>
+        <a href="horns.html">Horns</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifier</a>
+        <a href="cartpage.html">Cart</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>PRO AUDIO TWEETERS</h1>
+</section>
+<!-- ================= PRODUCT 1 ================= -->
+<section class="product-row">
+    <div class="product-left">
+        <img src="../Tweeters image/1.jpg" class="product-img" alt="D 2425">
+        <img src="../Tweeters image/1.1.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>D 2425</h1>
+        <h2>1” THROAT TWEETER</h2>
+        <p class="highlight">One inch titanium diamond diaphragm structure.</p>
+        <p class="description">
+            Combines the ruggedness of phenolic composites with the outstanding frequency response of exotic metals. Titanium has no fatigue limit, ensuring extreme durability.
+        </p>
+        <table class="specs">
+            <tr><td>Mounting Type</td><td>Bolt On</td></tr>
+            <tr><td>Nominal Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>110 dB</td></tr>
+            <tr><td>Diaphragm</td><td>Titanium</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 3,200</div>
+            <<button class="buy-btn" onclick="addToCart('D 2425',3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 2 ================= -->
+<section class="product-row reverse">
+    <div class="product-left">
+        <img src="../Tweeters image/2.jpg" class="product-img" alt="DM 22">
+        <img src="../Tweeters image/2.2.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>DM 22</h1>
+        <h2>1” THROAT TWEETER</h2>
+        <p class="highlight">Engineered for a transparent high-end.</p>
+        <p class="description">
+            Improves driver performance and reliability through increased power handling and linear diaphragm excursion. Designed for professional systems.
+        </p>
+        <table class="specs">
+            <tr><td>Mounting Type</td><td>Screw On</td></tr>
+            <tr><td>Nominal Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>107 dB</td></tr>
+            <tr><td>Magnet</td><td>Strontium Ferrite</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 2,850</div>
+            <<button class="buy-btn" onclick="addToCart('DM 22',2850)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 3 ================= -->
+<section class="product-row">
+    <div class="product-left">
+        <img src="../Tweeters image/3.jpg" class="product-img" alt="DE 750">
+        <img src="../Tweeters image/3.3.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>DE 750 a</h1>
+        <h2>2” THROAT TWEETER</h2>
+        <p class="highlight">Shorting copper cap for extended HF response.</p>
+        <p class="description">
+            CNC cut phase plug provides excellent linear response. The copper inductance ring ensures the best price-to-performance ratio in its class.
+        </p>
+        <table class="specs">
+            <tr><td>Throat Diameter</td><td>2” (50 mm)</td></tr>
+            <tr><td>DC Resistance</td><td>6.2 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>110 dB</td></tr>
+            <tr><td>Magnet</td><td>Strontium Ferrite</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 4,500</div>
+           <button class="buy-btn" onclick="addToCart('DE 750 a',4500)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PRODUCT 4 ================= -->
+<section class="product-row">
+    <div class="product-left">
+        <img src="../Tweeters image/4.jpg" class="product-img" alt="D 2425">
+        <img src="../Tweeters image/4.4.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>D 2425</h1>
+        <h2>1” THROAT TWEETER</h2>
+        <p class="highlight">One inch titanium diamond diaphragm structure.</p>
+        <p class="description">
+            Combines the ruggedness of phenolic composites with the outstanding frequency response of exotic metals. Titanium has no fatigue limit, ensuring extreme durability.
+        </p>
+        <table class="specs">
+            <tr><td>Mounting Type</td><td>Bolt On</td></tr>
+            <tr><td>Nominal Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>110 dB</td></tr>
+            <tr><td>Diaphragm</td><td>Titanium</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 1,500</div>
+            <button class="buy-btn" onclick="addToCart('D 2425',1500)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 5 ================= -->
+<section class="product-row reverse">
+    <div class="product-left">
+        <img src="../Tweeters image/5.jpg" class="product-img" alt="DM 22">
+        <img src="../Tweeters image/5.5.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>DM 22</h1>
+        <h2>1” THROAT TWEETER</h2>
+        <p class="highlight">Engineered for a transparent high-end.</p>
+        <p class="description">
+            Improves driver performance and reliability through increased power handling and linear diaphragm excursion. Designed for professional systems.
+        </p>
+        <table class="specs">
+            <tr><td>Mounting Type</td><td>Screw On</td></tr>
+            <tr><td>Nominal Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>107 dB</td></tr>
+            <tr><td>Magnet</td><td>Strontium Ferrite</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 2,550</div>
+            <button class="buy-btn" onclick="addToCart('DM 22',2550)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 6 ================= -->
+<section class="product-row">
+    <div class="product-left">
+        <img src="../Tweeters image/6.jpg" class="product-img" alt="DE 750">
+        <img src="../Tweeters image/6.6.jpg" class="graph-img" alt="Frequency Graph">
+    </div>
+
+    <div class="product-right">
+        <h1>DE 750 a</h1>
+        <h2>2” THROAT TWEETER</h2>
+        <p class="highlight">Shorting copper cap for extended HF response.</p>
+        <p class="description">
+            CNC cut phase plug provides excellent linear response. The copper inductance ring ensures the best price-to-performance ratio in its class.
+        </p>
+        <table class="specs">
+            <tr><td>Throat Diameter</td><td>2” (50 mm)</td></tr>
+            <tr><td>DC Resistance</td><td>6.2 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>80 W Continuous</td></tr>
+            <tr><td>Sensitivity</td><td>110 dB</td></tr>
+            <tr><td>Magnet</td><td>Strontium Ferrite</td></tr>
+        </table>
+        <div class="action-area">
+            <div class="price">₹ 4,500</div>
+             <button class="buy-btn" onclick="addToCart('DE 750 a',4500)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "cartpage.html";
+}
+</script>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price,
+        quantity: 1
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+</script>
+<script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    let found = cart.find(item => item.name === name);
+
+    if(found){
+        found.qty += 1;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+
+    alert("Added to Cart");
+}
+</script>
+</body>
+</html>

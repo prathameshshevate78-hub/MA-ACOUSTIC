@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #141414, #1e1e2f);
+    color:#f5f5f5;
+}
+.container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+.summary, .form-box{
+    background:#1c1c2b;
+    padding:25px;
+    border-radius:14px;
+    margin-bottom:25px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th{
+    background:#ff5e14;
+}
+th, td{
+    padding:12px;
+    text-align:center;
+}
+.total{
+    text-align:right;
+    font-size:20px;
+    color:#ff7a30;
+}
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    background:#2a2a3d;
+    border:none;
+    color:white;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#ff5e14;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+.qr{
+    display:none;
+    text-align:center;
+}
+.success{
+    display:none;
+    background:green;
+    padding:10px;
+    margin-top:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="summary">
+<h2>Order Summary</h2>
+
+<table id="cartTable">
+<tr>
+<th>Product</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+</table>
+
+<div class="total" id="grandTotal"></div>
+
+</div>
+
+<div class="form-box">
+
+<h2>Billing Details</h2>
+
+<form id="orderForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="tel" id="phone" placeholder="Phone" required>
+
+<input type="text" id="district" placeholder="District">
+<input type="text" id="state" placeholder="State">
+
+<textarea id="address" placeholder="Address" required></textarea>
+
+<select id="payment" onchange="showQR()">
+<option value="cod">Cash on Delivery</option>
+<option value="gpay">Google Pay</option>
+<option value="phonepe">PhonePe</option>
+<option value="sbi">Navi</option>
+</select>
+
+<div class="qr" id="qrBox">
+<p id="qrAmount"></p>
+<a id="upiBtn" target="_blank">Pay Now</a>
+<br><br>
+<img id="qrImage" width="200">
+<p id="upiText"></p>
+</div>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+<div class="success" id="successMsg">
+Order placed successfully!
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let grandTotalAmount = 0;
+
+// LOAD CART
+function loadCart(){
+
+let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+console.log("Cart:", cart);
+
+let table = document.getElementById("cartTable");
+
+table.innerHTML = `
+<tr>
+<th>Product</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>`;
+
+let total = 0;
+
+if(cart.length === 0){
+table.innerHTML += `<tr><td colspan="3">Your cart is empty</td></tr>`;
+document.getElementById("grandTotal").innerText = "";
+return;
+}
+
+cart.forEach(item => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = item.name;
+row.insertCell(1).innerText = item.qty;
+row.insertCell(2).innerText = "₹" + (item.price * item.qty);
+
+total += item.price * item.qty;
+
+});
+
+// DELIVERY
+let district = document.getElementById("district").value || "";
+let state = document.getElementById("state").value || "";
+
+let delivery = calculateDelivery(district, state);
+
+grandTotalAmount = total + delivery;
+
+document.getElementById("grandTotal").innerText =
+"Subtotal: ₹" + total + " | Delivery: ₹" + delivery + " | Total: ₹" + grandTotalAmount;
+
+}
+
+// DELIVERY LOGIC
+function calculateDelivery(district, state){
+
+district = district.toLowerCase();
+state = state.toLowerCase();
+
+if(district === "satara" && state === "maharashtra"){
+return 50;
+}
+else if(state === "maharashtra"){
+return 100;
+}
+else{
+return 150;
+}
+
+}
+
+// UPDATE TOTAL WHEN ADDRESS CHANGES
+document.getElementById("district").addEventListener("input", loadCart);
+document.getElementById("state").addEventListener("input", loadCart);
+
+// QR PAYMENT
+function showQR(){
+
+let payment = document.getElementById("payment").value;
+
+let qrBox = document.getElementById("qrBox");
+let qrImage = document.getElementById("qrImage");
+let qrAmount = document.getElementById("qrAmount");
+let upiBtn = document.getElementById("upiBtn");
+let upiText = document.getElementById("upiText");
+
+let upiId = "";
+let qrImg = "";
+
+if(payment === "gpay"){
+upiId = "shridharpharande393-1@okhdfcbank";
+qrImg = "../qrcodes/gpay.jpeg";
+}
+else if(payment === "phonepe"){
+upiId = "895670237@ybl";
+qrImg = "../qrcodes/phone_pe.jpeg";
+}
+else if(payment === "sbi"){
+upiId = "8767234048@naviaxis";
+qrImg = "../qrcodes/navi.jpeg";
+}
+else{
+qrBox.style.display = "none";
+return;
+}
+
+qrBox.style.display = "block";
+
+qrAmount.innerText = "Pay: ₹" + grandTotalAmount;
+
+qrImage.src = qrImg;
+
+upiText.innerText = "UPI ID: " + upiId;
+
+upiBtn.href = `upi://pay?pa=${upiId}&pn=MAAcoustic&am=${grandTotalAmount}&cu=INR`;
+
+}
+
+// PLACE ORDER
+document.getElementById("orderForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+if(cart.length === 0){
+alert("Cart is empty!");
+return;
+}
+
+// SAVE ORDER
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+orders.push({
+id: "ORD" + Date.now(),
+name: document.getElementById("name").value,
+total: grandTotalAmount,
+items: cart
+});
+
+localStorage.setItem("orders", JSON.stringify(orders));
+
+// CLEAR CART
+localStorage.removeItem("cartItems");
+
+document.getElementById("successMsg").style.display = "block";
+
+// REDIRECT
+setTimeout(()=>{
+window.location.href = "index.html";
+},2000);
+
+});
+
+// INITIAL LOAD
+loadCart();
+function showQR(){
+
+let payment = document.getElementById("payment").value;
+
+let qrBox = document.getElementById("qrBox");
+let qrImage = document.getElementById("qrImage");
+let qrAmount = document.getElementById("qrAmount");
+let upiBtn = document.getElementById("upiBtn");
+let upiText = document.getElementById("upiText");
+
+let upiId = "";
+
+if(payment === "gpay"){
+upiId = "shridharpharande393-1@okhdfcbank";
+}
+else if(payment === "phonepe"){
+upiId = "895670237@ybl";
+}
+else if(payment === "sbi"){
+upiId = "8767234048@naviaxis";
+}
+else{
+qrBox.style.display = "none";
+return;
+}
+
+// ✅ UPI PAYMENT LINK
+let upiLink = `upi://pay?pa=${upiId}&pn=MAAcoustic&am=${grandTotalAmount}&cu=INR`;
+
+// ✅ DYNAMIC QR (VERY IMPORTANT)
+let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+
+qrBox.style.display = "block";
+
+qrAmount.innerText = "Pay: ₹" + grandTotalAmount;
+
+qrImage.src = qrUrl;
+
+upiText.innerText = "UPI ID: " + upiId;
+
+// button also works
+upiBtn.href = upiLink;
+
+}
+</script>
+
+</body>
+</html>

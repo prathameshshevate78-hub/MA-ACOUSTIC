@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<style>
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #111);
+    color: #f5f5f5;
+    padding: 30px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    background:#1c1c2b;
+}
+
+th{
+    background:#ff5e14;
+    color:white;
+}
+
+th,td{
+    padding:14px;
+    text-align:center;
+}
+
+td{
+    border-bottom:1px solid #2f2f44;
+}
+
+tr:hover{
+    background:rgba(255,94,20,0.1);
+}
+
+button{
+    padding:8px 16px;
+    background:#ff5e14;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff7a30;
+}
+
+.qty{
+    width:60px;
+}
+
+.total{
+    text-align:right;
+    font-size:22px;
+    margin-top:20px;
+    font-weight:bold;
+    color:#ff7a30;
+}
+
+.actions{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Your Cart</h2>
+
+<table id="cartTable">
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Sub Total</th>
+<th>Action</th>
+</tr>
+</table>
+
+<div class="total" id="grandTotal"></div>
+
+<br>
+
+<div class="actions">
+<button onclick="goToCheckout()">Proceed to Checkout</button>
+<button onclick="continueShopping()">Continue Shopping</button>
+<button onclick="deleteAll()">Delete All Items</button>
+</div>
+
+<script>
+
+function loadCart(){
+
+let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+let table = document.getElementById("cartTable");
+
+table.innerHTML = `
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Sub Total</th>
+<th>Action</th>
+</tr>`;
+
+let total = 0;
+
+if(cart.length === 0){
+document.getElementById("grandTotal").innerText="Your cart is empty";
+return;
+}
+
+cart.forEach((item,index)=>{
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = item.name;
+row.insertCell(1).innerText = "₹"+item.price;
+
+let qtyCell = row.insertCell(2);
+let qtyInput = document.createElement("input");
+qtyInput.type="number";
+qtyInput.value=item.qty;
+qtyInput.min=1;
+qtyInput.className="qty";
+
+qtyInput.onchange=function(){
+updateQty(index,this.value);
+};
+
+qtyCell.appendChild(qtyInput);
+
+let subTotal = item.price * item.qty;
+
+row.insertCell(3).innerText = "₹"+subTotal;
+
+let delBtn = document.createElement("button");
+delBtn.innerText="Delete";
+delBtn.onclick=function(){
+deleteItem(index);
+};
+
+row.insertCell(4).appendChild(delBtn);
+
+total += subTotal;
+
+});
+
+document.getElementById("grandTotal").innerText="Total: ₹"+total;
+
+}
+
+function updateQty(index,qty){
+
+let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+cart[index].qty = parseInt(qty);
+
+localStorage.setItem("cartItems",JSON.stringify(cart));
+
+loadCart();
+
+}
+
+function deleteItem(index){
+
+let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+if(confirm("Delete this item?")){
+cart.splice(index,1);
+localStorage.setItem("cartItems",JSON.stringify(cart));
+loadCart();
+}
+
+}
+
+function deleteAll(){
+
+if(confirm("Delete all items from cart?")){
+localStorage.removeItem("cartItems");
+loadCart();
+}
+
+}
+
+function goToCheckout(){
+window.location.href="checkout.html";
+}
+
+function continueShopping(){
+window.location.href="index.html";
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>
+```

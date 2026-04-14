@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA ACOUSTIC | Premium Speakers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #0b0b0b;
+            --card-bg: #161616;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --accent-glow: rgba(255, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a1a1a, var(--dark-bg));
+        }
+
+        .page-header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(30px, 6vw, 50px);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--text-white);
+            border-bottom: 4px solid var(--primary-red);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* --- PRODUCT SECTIONS --- */
+        .speaker-details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 80px 8%;
+            gap: 50px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .speaker-details.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Image Styling */
+        .speaker-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .speaker-image img {
+            width: 100%;
+            max-width: 450px;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+            transition: transform 0.5s ease;
+        }
+
+        .speaker-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Info Styling */
+        .speaker-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .speaker-info h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 36px;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+
+        .speaker-info h2 {
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #ddd;
+        }
+
+        .features li::before {
+            content: '◢';
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-size: 12px;
+        }
+
+        .speaker-info h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        table td:first-child {
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        table td:last-child {
+            text-align: right;
+            color: var(--text-white);
+        }
+
+        /* Price and Button */
+        .footer-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .buy-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #b30000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 992px) {
+            .speaker-details, .speaker-details.reverse {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 5%;
+            }
+
+            .features li {
+                padding-left: 0;
+            }
+
+            .features li::before {
+                display: none;
+            }
+
+            .footer-action {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            nav a { margin: 0; font-size: 11px; }
+            .speaker-info h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body onload="checkLogin(); loadCart();">
+
+<header class="navbar">
+    <div class="logo">MA  <span>ACOUSTIC</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="speakers.html">Speakers</a>
+        <a href="tweeters.html">Tweeters</a>
+        <a href="horns.html">Horns</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifiers</a>
+        <a href="cartpage.html">Cart</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>DRIVERS & CABINETS</h1>
+</section>
+<!-- ================= PRODUCT 1 ================= -->
+<section class="speaker-details">
+    <div class="speaker-image">
+        <img src="../speakers image/1.jpg" alt="DM 21 Subwoofer">
+    </div>
+    <div class="speaker-info">
+        <h1>DM 21</h1>
+        <h2>21” SUB WOOFER</h2>
+        <ul class="features">
+            <li>4 Layer Voice Coil Design Ensures High Reliability</li>
+            <li>Reduced Thermal Compression Due To Enhanced Cooling</li>
+            <li>High Sensitivity & Double Magnets</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Voice Coil Size</td><td>5.5” (4 Layer)</td></tr>
+            <tr><td>Frame</td><td>High-Grade Aluminium</td></tr>
+            <tr><td>Power Capacity</td><td>2000 W RMS</td></tr>
+            <tr><td>SPL</td><td>99.8 dB</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM 21', 3200)"> ADD TO CART</button>
+        
+
+
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 2 ================= -->
+<section class="speaker-details reverse">
+    <div class="speaker-image">
+        <img src="../speakers image/2.jpg" alt="DM-18DX4">
+    </div>
+    <div class="speaker-info">
+        <h1>DM-18DX4</h1>
+        <h2>18” SUB WOOFER</h2>
+        <ul class="features">
+            <li>Dual Spider Design With Silicon Based Dampening</li>
+            <li>4 Layer Inside-Outside Voice Coil</li>
+            <li>Extreme High Power Handling</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Nominal Diameter</td><td>18” (450mm)</td></tr>
+            <tr><td>Voice Coil Size</td><td>4” (4 Layer)</td></tr>
+            <tr><td>Power Capacity</td><td>1500 W RMS</td></tr>
+            <tr><td>Fs</td><td>31.9 Hz</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM 21', 3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 3 ================= -->
+<section class="speaker-details">
+    <div class="speaker-image">
+        <img src="../speakers image/3.jpg" alt="DM-15XB">
+    </div>
+    <div class="speaker-info">
+        <h1>DM-15XB</h1>
+        <h2>15” MID BASS SPEAKER</h2>
+        <ul class="features">
+            <li>Lightweight glass fiber loaded cone</li>
+            <li>Innovative Voice coil ventilation system</li>
+            <li>Ferrite magnetic motor structure</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Nominal Diameter</td><td>15” (392mm)</td></tr>
+            <tr><td>Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>1000 W RMS</td></tr>
+            <tr><td>SPL</td><td>98 dB</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM 21', 3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PRODUCT 4 ================= -->
+<section class="speaker-details">
+    <div class="speaker-image">
+        <img src="../speakers image/4.jpg" alt="DM 21 Subwoofer">
+    </div>
+    <div class="speaker-info">
+        <h1>DM 21</h1>
+        <h2>21” SUB WOOFER</h2>
+        <ul class="features">
+            <li>4 Layer Voice Coil Design Ensures High Reliability</li>
+            <li>Reduced Thermal Compression Due To Enhanced Cooling</li>
+            <li>High Sensitivity & Double Magnets</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Voice Coil Size</td><td>5.5” (4 Layer)</td></tr>
+            <tr><td>Frame</td><td>High-Grade Aluminium</td></tr>
+            <tr><td>Power Capacity</td><td>2000 W RMS</td></tr>
+            <tr><td>SPL</td><td>99.8 dB</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM 21', 3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 5 ================= -->
+<section class="speaker-details reverse">
+    <div class="speaker-image">
+        <img src="../speakers image/5.jpg" alt="DM-18DX4">
+    </div>
+    <div class="speaker-info">
+        <h1>DM-18DX4</h1>
+        <h2>18” SUB WOOFER</h2>
+        <ul class="features">
+            <li>Dual Spider Design With Silicon Based Dampening</li>
+            <li>4 Layer Inside-Outside Voice Coil</li>
+            <li>Extreme High Power Handling</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Nominal Diameter</td><td>18” (450mm)</td></tr>
+            <tr><td>Voice Coil Size</td><td>4” (4 Layer)</td></tr>
+            <tr><td>Power Capacity</td><td>1500 W RMS</td></tr>
+            <tr><td>Fs</td><td>31.9 Hz</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM-18DX4', 3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+<!-- ================= PRODUCT 6 ================= -->
+<section class="speaker-details">
+    <div class="speaker-image">
+        <img src="../speakers image/6.jpg" alt="DM-15XB">
+    </div>
+    <div class="speaker-info">
+        <h1>DM-15XB</h1>
+        <h2>15” MID BASS SPEAKER</h2>
+        <ul class="features">
+            <li>Lightweight glass fiber loaded cone</li>
+            <li>Innovative Voice coil ventilation system</li>
+            <li>Ferrite magnetic motor structure</li>
+        </ul>
+        <h3>SPECIFICATIONS</h3>
+        <table>
+            <tr><td>Nominal Diameter</td><td>15” (392mm)</td></tr>
+            <tr><td>Impedance</td><td>8 Ohms</td></tr>
+            <tr><td>Power Capacity</td><td>1000 W RMS</td></tr>
+            <tr><td>SPL</td><td>98 dB</td></tr>
+        </table>
+        <div class="footer-action">
+            <div class="price">₹ 3,200</div>
+            <button class="buy-btn" onclick="addToCart('DM-15XB',3200)"> ADD TO CART</button>
+        </div>
+    </div>
+</section>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "cartpage.html";
+}
+</script>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price,
+        quantity: 1
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+</script>
+<script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    let found = cart.find(item => item.name === name);
+
+    if(found){
+        found.qty += 1;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+
+    alert("Added to Cart");
+}
+</script>
+</body>
+</html>

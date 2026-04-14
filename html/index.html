@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA ACOUSTIC | Designed for India</title>
+    <style>
+        /* --- GLOBAL SETTINGS --- */
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #000000;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: url('../malogo.png') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 5vw, 56px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content button {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* --- PRODUCT GRID (INFO SECTION) --- */
+        .home-info {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 60px 5%;
+            gap: 40px;
+        }
+
+        .info-left { flex: 1; min-width: 300px; }
+        .info-right { 
+            flex: 2; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary-red);
+        }
+
+        .product-card img { width: 100%; max-width: 150px; margin-bottom: 15px; }
+
+        /* --- ABOUT SECTION --- */
+        .about-nexa {
+            display: flex;
+            flex-wrap: wrap;
+            background: #111;
+            padding: 60px 5%;
+            align-items: center;
+        }
+
+        .about-left, .about-right { flex: 1; min-width: 300px; padding: 20px; }
+
+        .about-bg-text {
+            font-size: 100px;
+            opacity: 0.1;
+            position: absolute;
+            z-index: 0;
+        }
+
+        .about-block { margin-bottom: 30px; }
+        .about-block h3 { color: var(--primary-red); margin-bottom: 10px; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: var(--card-bg);
+            padding: 60px 5%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-container h2 { color: var(--primary-red); font-size: 18px; margin-bottom: 15px; }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a { margin: 0; font-size: 12px; }
+
+            .home-info, .about-nexa {
+                flex-direction: column;
+            }
+
+            .info-right {
+                grid-template-columns: repeat(2, 1fr); /* 2 per row on small screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-right {
+                grid-template-columns: 1fr; /* 1 per row on phones */
+            }
+            .hero-content h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MA  <span>ACOUSTIC</span></div>
+    <nav>
+        <a class="active" href="#">Home</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="tweeters.html">Tweeters</a>
+        <a href="horns.html">Horns</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifiers</a>
+         <a href="cartpage.html">Cart</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>PASSIONATELY MADE.<br>TECHNICALLY SOUND.<br>ROBUST HI-POWERED SPEAKERS.</h1>
+        <p>SPEAKER DRIVERS THAT ARE MADE FOR INDIA.</p>
+        <button>LEARN MORE</button>
+    </div>
+</section>
+
+<section class="home-info">
+    <div class="info-left">
+        <h2>MA ! DRIVERS THAT ARE MADE FOR INDIA.</h2>
+        <p>MA ACOUSTIC is at par with any international sound tech designed for Indian weather.</p>
+        <br>
+        <button style="background:red; color:white; border:none; padding:10px 20px; cursor:pointer;">DOWNLOAD BROCHURE</button>
+    </div>
+
+    <div class="info-right">
+        <div class="product-card">
+            <h4>SPEAKERS</h4>
+            <p>Professional audio speakers.</p>
+        </div>
+        <div class="product-card">
+            <h4>TWEETERS</h4>
+            <p>Clear high-frequency drivers.</p>
+        </div>
+        <div class="product-card">
+           <h4>HORNS</h4></a>
+            <p>Long-range projection.</p>
+        </div>
+        <div class="product-card">
+            <h4>AMPLIFIERS</h4>
+            <p>High-performance power.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-nexa">
+    <div class="about-left">
+        <h1 style="color:red; font-size: 60px;">MA ACOUSTIC</h1>
+    </div>
+    <div class="about-right">
+        <h2>ABOUT MA ACOUSTIC</h2>
+        <div class="about-block">
+            <h3>TECHNICALLY SOUND.</h3>
+            <p>Our drivers are designed in FEMM and other latest software to yield outstanding performance. We are tested on CLIO.</p>
+        </div>
+        <div class="about-block">
+            <h3>ROBUST HI-POWER.</h3>
+            <p>Hot lanes. Dusty outdoors. Nexa is known to play all day long with consistent sound durability.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="contact-container">
+        <div class="contact-left">
+            <h2>ADDRESS</h2>
+            <p>Survey No. 65/1/2B, Satara - 415002</p>
+            <p>Contact: 8459260651</p>
+        </div>
+        <div class="contact-center">
+            <h2>EMAIL</h2>
+            <a href="mailto:maacoustic5002@gmail.com" style="color:white;">maacoustic5002@gmail.com</a>
+        </div>
+        <div class="contact-right">
+            <h2>SUPPORT</h2>
+            <a href="https://wa.me/918767234048" class="whatsapp-btn">WhatsApp Chat</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

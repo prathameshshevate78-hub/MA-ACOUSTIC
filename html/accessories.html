@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Accessories | MA ACOUSTIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            --accent-glow: rgba(255, 0, 0, 0.2);
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: var(--primary-red); }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 100px 5% 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a1a1a, var(--dark-bg));
+        }
+
+        .page-header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(22px, 5vw, 40px);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--primary-red);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 8% 40px;
+        }
+
+        .product-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .image-box {
+            background: #0a0a0a;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-bottom: 1px solid #222;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.4s;
+        }
+
+        .product-item:hover .image-box img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+        }
+
+        .spec-label { color: var(--text-gray); }
+        .spec-value { color: #fff; font-weight: 600; }
+
+        /* --- PRICE & BUTTON ACTIONS --- */
+        .price-action-area {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .buy-btn, .cart-btn {
+            padding: 12px 5px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .buy-btn {
+            background: var(--primary-red);
+            color: #fff;
+            border: none;
+        }
+
+        .buy-btn:hover {
+            background: #cc0000;
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        .cart-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .cart-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .products-grid { padding: 20px 5%; }
+            .button-group { grid-template-columns: 1fr; } /* Stack buttons on very small screens */
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">MA <span>ACOUSTIC</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="tweeters.html">Tweeters</a>
+        <a href="horns.html">Horns</a>
+        <a class="active" href="accessories.html">Accessories</a>
+        <a href="amplifiers.html">Amplifiers</a>
+        <a href="cartpage.html">Cart</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>PREMIUM CABINET HARDWARE</h1>
+</section>
+
+<section class="products-grid">
+<!-- ================= PRODUCT 1 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/1.jpg" alt="YA 94">
+        </div>
+        <div class="product-info">
+            <h2>YA 94</h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">YA-94</span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value">224 × 163 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">165 × 111 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 1,250</div>
+                <div class="button-group">
+                    
+                 <button class="buy-btn" onclick="addToCart('YA-94',1250)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 2 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/2.jpg" alt="JH 7109">
+        </div>
+        <div class="product-info">
+            <h2>JH 7109</h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">JH-7109</span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value">160 × 152 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">137 × 108 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 980</div>
+                <div class="button-group">
+                    
+                 <button class="buy-btn" onclick="addToCart('JH-7109',980)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 3 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/3.jpg" alt="NX-202">
+        </div>
+        <div class="product-info">
+            <h2>NX-202</h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">NX-202</span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value">180 × 120 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">150 × 100 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 1,100</div>
+                <div class="button-group">
+                    
+                 <button class="buy-btn" onclick="addToCart('NX-202',1100)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 4 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/4.jpg" alt="YA 94">
+        </div>
+        <div class="product-info">
+            <h2>jH-7114 </h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">jH-7114 </span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value"> 224 x 163 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">172 x 110 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 1,500</div>
+                <div class="button-group">
+                    
+                 <button class="buy-btn" onclick="addToCart('jH-7114',1500)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 5 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/5.jpg" alt="JH 7109">
+        </div>
+        <div class="product-info">
+            <h2>Cabinet Studs </h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">Cabinet Studs </span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value">160 × 152 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">137 × 108 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 799</div>
+                <div class="button-group">
+                    
+                    <button class="buy-btn" onclick="addToCart('Cabinet Studs',799)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ================= PRODUCT 6 ================= -->
+    <div class="product-item">
+        <div class="image-box">
+            <img src="../accessories image/6.jpg" alt="NX-202">
+        </div>
+        <div class="product-info">
+            <h2>T-nuts & Bolts</h2>
+            <div class="spec-row"><span class="spec-label">Model No:</span><span class="spec-value">NX-202</span></div>
+            <div class="spec-row"><span class="spec-label">Dimension:</span><span class="spec-value">180 × 120 mm</span></div>
+            <div class="spec-row"><span class="spec-label">Cut-off:</span><span class="spec-value">150 × 100 mm</span></div>
+            
+            <div class="price-action-area">
+                <div class="product-price">₹ 500</div>
+                <div class="button-group">
+                    
+                    <button class="buy-btn" onclick="addToCart('T-nuts & Bolts',500)"> ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    window.location.href = "cartpage.html";
+}
+</script>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        productName: name,
+        productPrice: price,
+        quantity: 1
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+</script>
+<script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    let found = cart.find(item => item.name === name);
+
+    if(found){
+        found.qty += 1;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+
+    alert("Added to Cart");
+}
+</script>
+</body>
+</html>
